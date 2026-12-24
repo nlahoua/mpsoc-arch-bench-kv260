@@ -1,0 +1,35 @@
+# Normalize line endings across Windows & Linux / KV260 hosts
+* text=auto
+
+*.sh            text eol=lf
+*.c             text eol=lf
+*.h             text eol=lf
+*.cpp           text eol=lf
+*.hpp           text eol=lf
+*.S             text eol=lf
+*.ld            text eol=lf
+*.v             text eol=lf
+*.sv            text eol=lf
+*.tcl           text eol=lf
+*.xdc           text eol=lf
+*.dtsi          text eol=lf
+*.py            text eol=lf
+*.md            text eol=lf
+*.html          text eol=lf
+*.js            text eol=lf
+*.css           text eol=lf
+*.json          text eol=lf
+*.csv           text eol=lf
+*.rpt           text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+Makefile        text eol=lf
+CMakeLists.txt  text eol=lf
+LICENSE         text eol=lf
+
+*.png           binary
+*.gif           binary
+*.jpg           binary
+*.jpeg          binary
+*.ico           binary
+*.pdf           binary

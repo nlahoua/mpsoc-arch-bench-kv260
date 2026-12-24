@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "CLEAN_BASE",
+  "run_id": "20261224",
+  "synthetic": false,
+  "created_utc": "2026-12-24T20:21:58.403595Z",
+  "git_commit": "unknown",
+  "os": "Ubuntu 24.04.2 LTS",
+  "kernel": "6.8.0-1036-xilinx",
+  "boot_firmware": "ZynqMP KV260 revB",
+  "bitstream_hash": "sha256:6a40d93c36289e65fbbbbda3ab06c25211df2314c239f4fc64901551bd268156",
+  "pl_clk_hz": 142857143,
+  "quality": 1,
+  "ambient_temp_c": null,
+  "clock_offset_sec": 0.0,
+  "sample_hz": 2.0,
+  "samples_written": 361,
+  "output_dir": "/home/ubuntu/kv260_k26c_bench/data/measured/20261224_k26c/sysfs/20261224_CLEAN_BASE_20261224",
+  "sysfs_paths": {
+    "ina260_dir": "/sys/class/hwmon/hwmon2",
+    "ams_dir": "/sys/class/hwmon/hwmon0",
+    "thermal_fallback": "[PATH: /sys/class/thermal/thermal_zone0/temp not found]"
+  },
+  "notes": ""
+}

@@ -1,0 +1,4 @@
+all:
+{
+    ../build/vivado/k26c_arch_bench.bit
+}

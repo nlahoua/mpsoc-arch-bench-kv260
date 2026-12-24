@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MIT
+/*
+ * Kria KV260 / K26C Architecture Evaluation — Unified Device-Tree Overlay
+ *   HPM0_FPD (32b), HPM1_FPD (128b), ACP, HPC0 (128b), HP0 (128b), HP1 (HLS 128b)
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            firmware-name = "k26c-arch-bench.bit.bin";
+            resets = <&zynqmp_reset 116>,
+                     <&zynqmp_reset 117>,
+                     <&zynqmp_reset 118>,
+                     <&zynqmp_reset 119>;
+            ranges;
+
+            clocking0: clocking0 {
+                #clock-cells = <0>;
+                compatible = "xlnx,fclk";
+                clocks = <&zynqmp_clk 71>;
+                clock-output-names = "fabric_clk";
+                assigned-clocks = <&zynqmp_clk 71>;
+                assigned-clock-rates = <200000000>;
+                status = "okay";
+            };
+
+            /* Configure PS-PL fabric widths: HPM0=32b, HPM1=128b, HPC0=128b, HP0=128b, HP1=128b */
+            afi0: afi0 {
+                compatible = "xlnx,afi-fpga";
+                config-afi = <0 0>, <1 0>, <2 0>, <3 0>,
+                             <4 0>, <5 0>, <6 0>, <7 0>,
+                             <8 0>, <9 0>, <10 0>, <11 0>,
+                             <12 0>, <13 0>, <14 0x800>, <15 0x000>;
+            };
+
+            k26c_timebase@a0010000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0010000 0x0 0x10000>;
+                interrupt-parent = <&gic>;
+                interrupts = <0 91 4>; /* SPI 91 = UIO Userspace IRQ benchmark */
+                status = "okay";
+            };
+
+            k26c_acp@a0020000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0020000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            k26c_hpc0@a0030000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0030000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            k26c_ipc_bram@a0040000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0040000 0x0 0x4000>;
+                status = "okay";
+            };
+
+            k26c_hp0@a0050000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0050000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            k26c_hls@a0060000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0060000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            k26c_lpd_dma@a0070000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0070000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            k26c_hpm1_bram@b0000000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xb0000000 0x0 0x8000>;
+                status = "okay";
+            };
+
+            k26c_el1_irq: k26c_el1_irq {
+                compatible = "k26c,el1-irq-probe";
+                interrupt-parent = <&gic>;
+                interrupts = <0 89 4>;
+                status = "okay";
+            };
+        };
+    };
+};

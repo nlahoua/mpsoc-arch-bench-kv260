@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kria KV260 → K26C SOM — Live 3D Benchmark Cockpit</title>
+  <style>
+    :root {
+      --bg: #080d14; --card: rgba(16, 23, 36, 0.88); --card-dark: #0c121c;
+      --border: #243247; --border-hi: #38bdf8;
+      --text: #f1f5f9; --muted: #94a3b8;
+      --cyan: #22d3ee; --emerald: #10b981; --amber: #f59e0b; --coral: #f43f5e; --violet: #a78bfa; --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; overflow: hidden; }
+    #viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+    #labels-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .lbl3d {
+      position: absolute; transform: translate(-50%, -50%);
+      font: 700 10px/1.1 "Consolas", monospace; color: #e2e8f0;
+      background: rgba(8, 13, 20, 0.72); border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 5px; border-radius: 4px; white-space: nowrap;
+    }
+
+    /* 4-Zone Cockpit Frame */
+    .topbar {
+      position: fixed; top: 10px; left: 12px; right: 12px; height: 62px; z-index: 5;
+      background: linear-gradient(180deg, rgba(20, 29, 44, 0.94), rgba(12, 18, 28, 0.90));
+      backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .tb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .state-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font: 700 11px/1 monospace; border: 1px solid var(--blue); color: var(--blue); background: rgba(59, 130, 246, 0.14);
+      white-space: nowrap;
+    }
+    .state-pill.active { border-color: var(--emerald); color: var(--emerald); background: rgba(16, 185, 129, 0.16); animation: pulse 1.3s infinite; }
+    .state-pill.done { border-color: var(--emerald); color: #a7f3d0; background: rgba(16, 185, 129, 0.18); }
+    .state-pill.stopped { border-color: var(--amber); color: var(--amber); background: rgba(245, 158, 11, 0.16); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.62; } }
+
+    .title-wrap { min-width: 0; }
+    .title-wrap h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .title-wrap .sub { font-size: 11px; color: var(--cyan); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .tb-progress { width: 230px; flex-shrink: 0; }
+    .tb-progress-meta { display: flex; justify-content: space-between; font: 600 10px monospace; color: var(--muted); margin-bottom: 4px; }
+    .pbar { height: 8px; background: #080d14; border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+    .pbar > div { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #22d3ee); transition: width 0.2s ease; }
+
+    .tb-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn {
+      font: 700 11px/1 "Segoe UI", system-ui, sans-serif; padding: 7px 11px; border-radius: 7px; cursor: pointer;
+      border: 1px solid var(--border); background: #101827; color: var(--text); transition: 0.15s; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn-primary { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); color: #a7f3d0; }
+    .btn-primary:hover { background: rgba(16, 185, 129, 0.35); }
+    .btn-danger { background: rgba(244, 63, 94, 0.18); border-color: var(--coral); color: #fecdd3; }
+    .btn-danger:disabled, .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    select.sel {
+      background: #0c121c; color: var(--text); border: 1px solid var(--border); border-radius: 7px;
+      padding: 6px 8px; font: 600 11px monospace;
+    }
+    .ws-dot { font: 700 10px monospace; padding: 4px 8px; border-radius: 6px; background: #0c121c; border: 1px solid var(--border); color: var(--muted); }
+
+    .panel {
+      background: var(--card); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; z-index: 4;
+    }
+    .panel-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      font: 700 11px monospace; color: var(--text); letter-spacing: 0.4px;
+      padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .panel-tag { font-size: 9px; color: var(--cyan); padding: 2px 6px; border-radius: 4px; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.3); }
+
+    .left-panel {
+      position: fixed; top: 82px; left: 12px; bottom: 216px; width: 318px; z-index: 4;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .mod-list { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding-right: 2px; }
+    .mod-item {
+      background: var(--card-dark); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mod-item.running { border-color: var(--cyan); background: #102436; }
+    .mod-item.done { border-color: rgba(16, 185, 129, 0.5); }
+    .mod-item.fail { border-color: var(--coral); }
+    .mod-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .mod-name { font-size: 11px; font-weight: 700; color: #e2e8f0; }
+    .mod-actions { display: flex; align-items: center; gap: 5px; }
+    .m-badge {
+      font: 700 9px/1 monospace; padding: 3px 6px; border-radius: 4px;
+      background: rgba(100,116,139,0.2); color: #94a3b8; border: 1px solid rgba(100,116,139,0.4);
+    }
+    .m-badge.run { color: var(--cyan); border-color: var(--cyan); background: rgba(34,211,238,0.16); }
+    .m-badge.ok { color: var(--emerald); border-color: var(--emerald); background: rgba(16,185,129,0.16); }
+    .m-badge.err { color: var(--coral); border-color: var(--coral); background: rgba(244,63,94,0.16); }
+    .m-play {
+      width: 20px; height: 18px; border-radius: 4px; border: 1px solid var(--border); background: #141d2e;
+      color: var(--cyan); font-size: 9px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .m-play:hover { border-color: var(--cyan); background: rgba(34,211,238,0.2); }
+    .mod-sum { font: 500 10px monospace; color: var(--muted); margin: 4px 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mod-item.done .mod-sum { color: #a7f3d0; }
+    .m-bar { height: 4px; background: #172030; border-radius: 99px; overflow: hidden; }
+    .m-bar > div { height: 100%; width: 0%; background: var(--cyan); transition: width 0.15s; }
+    .mod-item.done .m-bar > div { background: var(--emerald); }
+
+    .right-col {
+      position: fixed; top: 82px; right: 12px; bottom: 216px; width: 312px; z-index: 4;
+      display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
+    }
+    .core-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font: 600 11px monospace; }
+    .core-row:last-child { margin-bottom: 0; }
+    .bar-bg { flex: 1; height: 9px; background: #080d14; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.14s linear; }
+    .mode-chip { font: 700 8.5px/1 monospace; padding: 2px 5px; border-radius: 4px; min-width: 48px; text-align: center; border: 1px solid transparent; }
+
+    .path-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .pbtn {
+      display: flex; align-items: center; gap: 5px; text-align: left;
+      font: 600 10px monospace; padding: 5px 7px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: #0c121c; color: #64748b;
+    }
+    .pbtn .dot { width: 7px; height: 7px; border-radius: 50%; background: #334155; flex-shrink: 0; }
+    .pbtn.on { color: #f8fafc; border-color: rgba(56,189,248,0.65); background: rgba(34,211,238,0.14); }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; font: 600 10px monospace; color: var(--muted); margin-top: 8px; gap: 8px; }
+    .slider-row input[type="range"] { flex: 1; }
+    .preset-row { display: flex; gap: 4px; margin-top: 7px; }
+    .preset-row .btn { flex: 1; padding: 5px 4px; font-size: 9.5px; }
+
+    .pwr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .pwr-val { font: 700 20px monospace; color: var(--emerald); }
+    .pwr-sub { font: 600 10.5px monospace; color: var(--muted); }
+    canvas.pwr-spark { width: 100%; height: 34px; display: block; background: #080d14; border: 1px solid var(--border); border-radius: 5px; margin: 4px 0 6px; }
+    .temp-row { display: flex; align-items: center; gap: 7px; font: 600 10.5px monospace; margin-top: 4px; }
+
+    /* Bottom Dock (4-Column Statistical Comparison Layout) */
+    .bottom-dock {
+      position: fixed; left: 12px; right: 12px; bottom: 10px; height: 196px; z-index: 4;
+      display: grid; grid-template-columns: 0.78fr 0.90fr 1.28fr 1.04fr; gap: 8px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .kpi { background: var(--card-dark); border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; }
+    .kpi-lbl { font: 700 8.5px monospace; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font: 700 13.5px monospace; color: var(--cyan); margin-top: 2px; }
+    canvas.ccdf { width: 100%; height: 138px; display: block; background: #080d14; border: 1px solid var(--border); border-radius: 6px; }
+    canvas.drift { width: 100%; height: 74px; display: block; background: #080d14; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 5px; }
+    .console {
+      height: 59px; overflow-y: auto; background: #080d14; border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 7px; font: 500 9.5px/1.38 "Consolas", monospace; color: #cbd5e1;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4, 8, 15, 0.86); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(1160px, 95vw); max-height: 88vh; overflow-y: auto;
+      background: #0d1422; border: 1px solid var(--cyan); border-radius: 12px; padding: 16px 20px;
+    }
+    .modal-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font: 600 11px monospace; }
+    .modal-tbl th, .modal-tbl td { border-bottom: 1px solid #1e2b3d; padding: 5px 8px; text-align: right; }
+    .modal-tbl th:first-child, .modal-tbl td:first-child { text-align: left; }
+    .console div:last-child { color: #22d3ee; }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="labels-layer"></div>
+
+  <!-- 1. TOP BAR -->
+  <header class="topbar">
+    <div class="tb-left">
+      <span id="state-pill" class="state-pill">● READY</span>
+      <div class="title-wrap">
+        <h1>Kria KV260 → K26C SOM — Live Test Runner &amp; 3D Cockpit</h1>
+        <div id="phase-sub" class="sub">Waiting for benchmark start (PF3: UI cpu0-1 · RT cpu2-3 + Dual R5F_0/1 TCM)</div>
+      </div>
+    </div>
+
+    <div class="tb-progress">
+      <div class="tb-progress-meta">
+        <span id="ov-mods">0/10 Modules</span>
+        <span id="ov-time">00:00</span>
+        <span id="ov-pct">0%</span>
+      </div>
+      <div class="pbar"><div id="ov-bar"></div></div>
+    </div>
+
+    <div class="tb-controls">
+      <select id="runs-sel" class="sel" title="Statistical repetitions">
+        <option value="1">1× Single</option>
+        <option value="10">10× Statistical</option>
+        <option value="100" selected>100× Statistical</option>
+      </select>
+      <select id="profile-sel" class="sel" title="Measurement profile">
+        <option value="live">Live / Fast</option>
+        <option value="full">Full (100k)</option>
+      </select>
+      <button id="btn-stats-modal" class="btn">📊 N=100 Analysis</button>
+      <button id="btn-start-all" class="btn btn-primary">▶ Run All</button>
+      <button id="btn-stop" class="btn btn-danger" disabled>■ Stop</button>
+      <span id="ws-status" class="ws-dot">WS: …</span>
+    </div>
+  </header>
+
+  <!-- 2. LEFT PANEL: MODULE 01..10 -->
+  <aside class="panel left-panel">
+    <div class="panel-hdr">
+      <span>BENCHMARK SUITE (01–10)</span>
+      <span class="panel-tag">SINGLE RUN</span>
+    </div>
+    <div id="mod-list" class="mod-list"></div>
+  </aside>
+
+  <!-- 3. RIGHT PANEL: CORES, PATHS, POWER -->
+  <aside class="right-col">
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>CORES &amp; EXECUTION MODE</span>
+        <span class="panel-tag">4×A53 + 2×R5F</span>
+      </div>
+      <div id="cores-box"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>3D DATAPATHS (HDMI SYNC)</span>
+        <button id="btn-labels" class="btn" style="padding:2px 6px;font-size:9px;">Labels ON</button>
+      </div>
+      <div id="path-btns" class="path-btns"></div>
+      <div class="slider-row">
+        <span>Explode</span>
+        <input id="explode-slider" type="range" min="0" max="1" step="0.02" value="0.85" />
+        <span id="explode-val">85%</span>
+      </div>
+      <div class="preset-row">
+        <button class="btn" data-cam="iso">Iso</button>
+        <button class="btn" data-cam="top">Top-Die</button>
+        <button class="btn" data-cam="pspl">PS–PL</button>
+        <button class="btn" data-cam="auto">Auto</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>POWER &amp; THERMALS</span>
+        <span class="panel-tag">INA260 / AMS</span>
+      </div>
+      <div class="pwr-head">
+        <span id="k-pwr" class="pwr-val">0.00 W</span>
+        <span id="k-vi" class="pwr-sub">0.0 V | 0.00 A</span>
+      </div>
+      <canvas id="pwr-canvas" class="pwr-spark" width="280" height="34"></canvas>
+      <div class="temp-row"><span style="width:52px">LPD</span><div class="bar-bg"><div id="tbar-lpd" class="bar-fill" style="background:#38bdf8"></div></div><span id="k-tlpd" style="width:48px;text-align:right">0.0 °C</span></div>
+      <div class="temp-row"><span style="width:52px">FPD</span><div class="bar-bg"><div id="tbar-fpd" class="bar-fill" style="background:#f59e0b"></div></div><span id="k-tfpd" style="width:48px;text-align:right">0.0 °C</span></div>
+      <div class="temp-row"><span style="width:52px">PL Die</span><div class="bar-bg"><div id="tbar-pl" class="bar-fill" style="background:#f43f5e"></div></div><span id="k-tpl" style="width:48px;text-align:right">0.0 °C</span></div>
+    </div>
+  </aside>
+
+  <!-- 4. BOTTOM DOCK: KPI | CCDF | ARCH DIFF (N=100) | DRIFT & CONSOLE -->
+  <section class="bottom-dock">
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>LIVE KPI &amp; MULTI-RUN</span>
+        <span class="panel-tag">PMU / PL</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">Throughput</div><div id="k-bw" class="kpi-val">0.0 MB/s</div></div>
+        <div class="kpi"><div class="kpi-lbl">p50 Median</div><div id="k-p50" class="kpi-val" style="color:var(--emerald)">0 ns</div></div>
+        <div class="kpi"><div class="kpi-lbl">p99 Latency</div><div id="k-p99" class="kpi-val" style="color:#38bdf8">0 ns</div></div>
+        <div class="kpi"><div class="kpi-lbl">p99.99 (100PPM)</div><div id="k-p9999" class="kpi-val" style="color:var(--amber)">0 ns</div></div>
+        <div class="kpi"><div class="kpi-lbl">Worst-of-N Max</div><div id="k-max" class="kpi-val" style="color:var(--coral)">0 ns</div></div>
+        <div class="kpi"><div class="kpi-lbl">Statistical Run</div><div id="k-nrun" class="kpi-val" style="color:var(--violet)">0 / 100</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>LOG-PPM TAIL (CCDF)</span>
+        <span class="panel-tag">10⁰ .. 10⁻⁶</span>
+      </div>
+      <canvas id="ccdf-canvas" class="ccdf" width="420" height="138"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>ARCHITECTURE COMPARISON (µ ± σ &amp; MAX)</span>
+        <span id="arch-tag" class="panel-tag">N=100 LOG ns</span>
+      </div>
+      <canvas id="arch-diff-canvas" class="ccdf" width="560" height="138"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>RUN 1..100 DRIFT &amp; CONSOLE</span>
+        <span class="panel-tag">LIVE</span>
+      </div>
+      <canvas id="run-drift-canvas" class="drift" width="430" height="74"></canvas>
+      <div id="console-log" class="console"><div>[ui] Ready. Select 100× Statistical and click "▶ Run All".</div></div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Statistical Comparison Modal -->
+  <div id="stats-modal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #243247;padding-bottom:8px;">
+        <h2 style="font-size:16px;">📊 K26C Statistical Architecture Evaluation (N = 100 Runs)</h2>
+        <button id="btn-close-modal" class="btn">✕ Close</button>
+      </div>
+      <div id="modal-body" style="margin-top:10px;font-size:12px;color:#cbd5e1;">Loading /api/stats …</div>
+    </div>
+  </div>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

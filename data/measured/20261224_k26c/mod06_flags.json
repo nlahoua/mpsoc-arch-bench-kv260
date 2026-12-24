@@ -1,0 +1,62 @@
+{
+  "module":"06_compiler_flags",
+  "results":[
+    {"compiler":"gcc","flag_set":"O0","flags":"-O0","text_bytes":7680,"run":{"label":"gcc_O0","k1_ms":17.6994,"k2_ms":238.7184,"k3_ms":73.1516,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O1","flags":"-O1","text_bytes":5890,"run":{"label":"gcc_O1","k1_ms":7.4049,"k2_ms":76.0268,"k3_ms":27.2862,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O2","flags":"-O2","text_bytes":6178,"run":{"label":"gcc_O2","k1_ms":7.2689,"k2_ms":38.6266,"k3_ms":17.3868,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3","flags":"-O3","text_bytes":8466,"run":{"label":"gcc_O3","k1_ms":7.2660,"k2_ms":26.0396,"k3_ms":17.3575,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"Os","flags":"-Os","text_bytes":5694,"run":{"label":"gcc_Os","k1_ms":7.4328,"k2_ms":33.3506,"k3_ms":22.9634,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"Ofast","flags":"-Ofast","text_bytes":7886,"run":{"label":"gcc_Ofast","k1_ms":6.3660,"k2_ms":9.5843,"k3_ms":17.3590,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":0,"kahan_val":0.0,"kahan_ok":0,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O2_mcpu_a53","flags":"-O2 -mcpu=cortex-a53","text_bytes":6194,"run":{"label":"gcc_O2_mcpu_a53","k1_ms":7.2641,"k2_ms":36.9778,"k3_ms":17.4198,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_mcpu_a53","flags":"-O3 -mcpu=cortex-a53 -mtune=cortex-a53","text_bytes":8494,"run":{"label":"gcc_O3_mcpu_a53","k1_ms":7.2653,"k2_ms":26.2067,"k3_ms":17.3641,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O2_treevec","flags":"-O2 -ftree-vectorize -mcpu=cortex-a53","text_bytes":6450,"run":{"label":"gcc_O2_treevec","k1_ms":7.3594,"k2_ms":37.5113,"k3_ms":17.6090,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_unroll","flags":"-O3 -funroll-loops -mcpu=cortex-a53","text_bytes":11214,"run":{"label":"gcc_O3_unroll","k1_ms":4.4556,"k2_ms":28.5481,"k3_ms":15.6694,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_inline","flags":"-O3 -finline-functions -mcpu=cortex-a53","text_bytes":8494,"run":{"label":"gcc_O3_inline","k1_ms":7.2811,"k2_ms":26.1301,"k3_ms":17.3570,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_lto","flags":"-O3 -flto -mcpu=cortex-a53","text_bytes":5806,"run":{"label":"gcc_O3_lto","k1_ms":7.3295,"k2_ms":26.2709,"k3_ms":17.3711,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_align64","flags":"-O3 -falign-functions=64 -falign-loops=64 -mcpu=cortex-a53","text_bytes":9238,"run":{"label":"gcc_O3_align64","k1_ms":7.2864,"k2_ms":26.1422,"k3_ms":17.3677,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_nostrict","flags":"-O3 -fno-strict-aliasing -mcpu=cortex-a53","text_bytes":8494,"run":{"label":"gcc_O3_nostrict","k1_ms":7.2624,"k2_ms":26.1279,"k3_ms":17.3615,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"gcc","flag_set":"O3_openmp","flags":"-O3 -fopenmp -mcpu=cortex-a53","text_bytes":9529,"run":{"label":"gcc_O3_openmp","k1_ms":7.2476,"k2_ms":26.1619,"k3_ms":17.3595,"omp_ms":105.6125,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O0","flags":"-O0","text_bytes":7381,"run":{"label":"clang_O0","k1_ms":17.3841,"k2_ms":213.9804,"k3_ms":53.3220,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O1","flags":"-O1","text_bytes":5239,"run":{"label":"clang_O1","k1_ms":7.2746,"k2_ms":32.6477,"k3_ms":26.0643,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O2","flags":"-O2","text_bytes":6489,"run":{"label":"clang_O2","k1_ms":7.2636,"k2_ms":37.0074,"k3_ms":26.0247,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3","flags":"-O3","text_bytes":6541,"run":{"label":"clang_O3","k1_ms":7.2654,"k2_ms":36.9624,"k3_ms":26.0680,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"Os","flags":"-Os","text_bytes":5845,"run":{"label":"clang_Os","k1_ms":7.2749,"k2_ms":36.9664,"k3_ms":26.0694,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"Ofast","flags":"-Ofast","text_bytes":6417,"run":{"label":"clang_Ofast","k1_ms":6.8206,"k2_ms":9.1429,"k3_ms":21.0628,"omp_ms":-1.0000,"k1_err":1.688e-01,"k3_err":9.694e-08,"nan_guard_ok":0,"kahan_val":0.0,"kahan_ok":0,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O2_mcpu_a53","flags":"-O2 -mcpu=cortex-a53","text_bytes":9273,"run":{"label":"clang_O2_mcpu_a53","k1_ms":4.2343,"k2_ms":37.0144,"k3_ms":17.0476,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_mcpu_a53","flags":"-O3 -mcpu=cortex-a53 -mtune=cortex-a53","text_bytes":10433,"run":{"label":"clang_O3_mcpu_a53","k1_ms":4.2397,"k2_ms":36.9795,"k3_ms":17.0449,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O2_vec","flags":"-O2 -fvectorize -mcpu=cortex-a53","text_bytes":9273,"run":{"label":"clang_O2_vec","k1_ms":4.2417,"k2_ms":36.9667,"k3_ms":17.0540,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_unroll","flags":"-O3 -funroll-loops -mcpu=cortex-a53","text_bytes":10433,"run":{"label":"clang_O3_unroll","k1_ms":4.2803,"k2_ms":36.9596,"k3_ms":17.0452,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_inline","flags":"-O3 -finline-functions -mcpu=cortex-a53","text_bytes":10433,"run":{"label":"clang_O3_inline","k1_ms":4.2405,"k2_ms":36.9749,"k3_ms":17.0547,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_lto","flags":"-O3 -flto -mcpu=cortex-a53","text_bytes":7019,"run":{"label":"clang_O3_lto","k1_ms":3.7915,"k2_ms":36.9820,"k3_ms":16.3206,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_align64","flags":"-O3 -falign-functions=64 -falign-loops=64 -mcpu=cortex-a53","text_bytes":10573,"run":{"label":"clang_O3_align64","k1_ms":4.2417,"k2_ms":36.9642,"k3_ms":17.0538,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+,
+    {"compiler":"clang","flag_set":"O3_nostrict","flags":"-O3 -fno-strict-aliasing -mcpu=cortex-a53","text_bytes":10433,"run":{"label":"clang_O3_nostrict","k1_ms":4.2328,"k2_ms":37.0308,"k3_ms":17.0503,"omp_ms":-1.0000,"k1_err":1.766e-01,"k3_err":9.694e-08,"nan_guard_ok":1,"kahan_val":10000.0,"kahan_ok":1,"alias_ok":1,"checksum":17888.086}}
+  ]
+}

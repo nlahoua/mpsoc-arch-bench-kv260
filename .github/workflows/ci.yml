@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/*", "fix/*", "docs/*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Shell Hygiene, SHM ABI, Evaluation & Link Integrity
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchain & Python scientific stack
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential python3 python3-numpy python3-matplotlib python3-pil
+
+      - name: Bash syntax check across all scripts
+        run: |
+          set -euo pipefail
+          mapfile -t SH_FILES < <(find . -name '*.sh' -not -path './.git/*' | sort)
+          for f in "${SH_FILES[@]}"; do
+            bash -n "$f"
+          done
+          echo "[ci] bash -n PASS for ${#SH_FILES[@]} scripts."
+
+      - name: Verify C vs Python K26cTelemetryShm v3 ABI alignment
+        run: |
+          set -euo pipefail
+          gcc -O2 -std=c11 -Wall -Wextra -Werror \
+            -x c - -o /tmp/check_shm <<'EOF'
+          #include <stdio.h>
+          #include "hardware/common/k26c_telemetry_shm.h"
+          int main(void) { printf("%zu\n", sizeof(K26cTelemetryShm)); return 0; }
+          EOF
+          C_SZ=$(/tmp/check_shm)
+          PY_SZ=$(python3 -c 'import ctypes, sys; sys.path.insert(0, "web"); import server; print(ctypes.sizeof(server.K26cTelemetryShm))')
+          echo "[ci] SHM v3 sizeof: C=${C_SZ} B, Python=${PY_SZ} B"
+          test "$C_SZ" = "$PY_SZ"
+
+      - name: Smoke-test statistical evaluator on committed silicon data
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ci_assets
+          if [ -d data/measured/20261224_k26c_stat_N100 ]; then
+            python3 analysis/evaluate_k26c.py --input data/measured/20261224_k26c_stat_N100 --assets /tmp/ci_assets --report /tmp/ci_report.md --strict
+          elif [ -d data/measured/20261224_k26c_stat_N5 ]; then
+            python3 analysis/evaluate_k26c.py --input data/measured/20261224_k26c_stat_N5 --assets /tmp/ci_assets --report /tmp/ci_report.md --strict
+          else
+            python3 analysis/evaluate_k26c.py --input data/measured/20261224_k26c --assets /tmp/ci_assets --report /tmp/ci_report.md --strict
+          fi
+
+      - name: Check relative Markdown links
+        run: python3 tools/check_links.py

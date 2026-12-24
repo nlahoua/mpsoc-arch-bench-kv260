@@ -1,0 +1,45 @@
+# Build & EDA scratch
+build/
+hardware/build/
+**/.Xil/
+*.o
+*.a
+*.elf
+*.ko
+*.mod
+*.mod.c
+*.order
+*.symvers
+*.jou
+*.backup.jou
+*.log
+*.backup.log
+*.str
+*.pb
+*.dcp
+*.ltx
+*.xsa
+*.bit
+*.bit.bin
+*.dtbo
+hardware/vivado_proj/
+hardware/hls/build/
+hardware/package/dist/*.ko
+hardware/package/dist/*.bit.bin
+hardware/package/dist/*.dtbo
+hardware/package/dist/*.elf
+data/measured/live_run/
+tmp_*
+*.ppm
+
+# Python / OS
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Proprietary Mali userspace (never redistributed)
+libMali*
+mali-test/

@@ -1,0 +1,10 @@
+{
+  "runs": 100,
+  "timestamp_utc": "2026-12-24T22:15:57Z",
+  "iters_m1": 10000,
+  "iters_m2": 10000,
+  "reps_m5": 150,
+  "kernel": "6.8.0-1036-xilinx",
+  "host": "kria",
+  "total_elapsed_sec": 778
+}
