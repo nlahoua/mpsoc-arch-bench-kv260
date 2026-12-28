@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* Identical 3 benchmark kernels compiled strictly with -marm (32-bit ARM ISA) */
 #include <stdint.h>
 

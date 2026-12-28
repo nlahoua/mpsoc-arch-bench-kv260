@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Dual-Port 16 KB PL BRAM IPC between Cortex-A53 (0xA004_0000) and Cortex-R5F_0 (0x8001_0000)
  * Strict 32-bit aligned accesses only (safe for ARM64 Device-nGnRnE and ARMv7-R Device memory).

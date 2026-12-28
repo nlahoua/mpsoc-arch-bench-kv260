@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Module 08: Quantitative Live UI & System Service Overhead Evaluation
 # Compares:
 #   PF0: Clean Headless (gdm3, kria-dashboard, HDMI 3D, Webserver ALL OFF)

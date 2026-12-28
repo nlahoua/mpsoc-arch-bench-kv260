@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Zero-syscall ARMv8-A EL0 PMU access (requires kv260_bench_kmod.ko loaded).
  * Configured events on Cortex-A53:

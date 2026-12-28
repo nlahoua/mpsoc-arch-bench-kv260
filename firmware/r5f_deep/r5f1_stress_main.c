@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Split R5F_1 LPD Bus-Contention Stress Firmware (runs concurrently with R5F_0)
  * Controlled via BTCM mailbox @ 0xFFEBF000 (local 0x0002F000).

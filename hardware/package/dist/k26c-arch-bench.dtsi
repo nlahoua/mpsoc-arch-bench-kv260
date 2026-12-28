@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /*
  * Kria KV260 / K26C Architecture Evaluation — Unified Device-Tree Overlay
  *   HPM0_FPD (32b), HPM1_FPD (128b), ACP, HPC0 (128b), HP0 (128b), HP1 (HLS 128b)

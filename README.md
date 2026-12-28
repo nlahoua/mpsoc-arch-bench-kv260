@@ -10,7 +10,7 @@
 [![RTOS](https://img.shields.io/badge/R5F%20RTOS-FreeRTOS%20V10.6.1%20%2B%20Bare--Metal-A78BFA?style=flat-square)](firmware/r5f_deep/)
 [![Display](https://img.shields.io/badge/Live%20UI-Mali--400%201080p%20%2B%20Three.js-F59E0B?style=flat-square)](engine/)
 [![CI](https://img.shields.io/github/actions/workflow/status/nlahoua/mpsoc-arch-bench-kv260/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/nlahoua/mpsoc-arch-bench-kv260/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT%20%2F%20GPL--2.0--only-64748B?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0%20%2F%20GPL--2.0--only-64748B?style=flat-square)](LICENSE)
 
 </div>
 
@@ -191,4 +191,6 @@ mpsoc-arch-bench-kv260/
 - **Power/Thermal Scope:** `INA260` measures total SOM rail power; `AMS` reports LPD/FPD/PL die temperatures. Active heatsink cooling kept `ΔT_PL = +1.7 °C` over the ~33-minute campaign.
 
 ## License
-Dual-licensed: userspace benchmarks, HDL/TCL, firmware, UI, and analysis under **MIT**; out-of-tree Linux kernel module (`hardware/driver/kv260_bench_kmod.c`) under **GPL-2.0-only**. See [`LICENSE`](LICENSE).
+Userspace benchmarks, HDL/TCL, firmware, UI, and analysis are licensed under the [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`; see [`NOTICE`](NOTICE)); the out-of-tree Linux kernel module (`hardware/driver/kv260_bench_kmod.c`) is licensed separately under [**`GPL-2.0-only`**](hardware/driver/kv260_bench_kmod.c) (`GPL-2.0 WITH Linux-syscall-note` in [`kv260_bench_kmod.h`](hardware/driver/kv260_bench_kmod.h)).
+
+Reading, academic study, and personal noncommercial research are permitted, plus a 30-day internal non-production technical evaluation for prospective employers and clients (see [`NOTICE`](NOTICE)). Any commercial use, production deployment, or commercial product/service integration requires a separate commercial license — inquiries via [@nlahoua](https://github.com/nlahoua).

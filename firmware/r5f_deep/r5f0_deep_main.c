@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Split R5F_0 Deep Configuration Benchmark Firmware (Axes 2, 3, 4, 5, 6)
  *   - Axis 2: BTCM vs OCM (NC/WB) vs DDR4 (NC/WB 16K L1-fit/WB 128K L1-spill)

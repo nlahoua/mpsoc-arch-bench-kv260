@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* Cortex-R5F_0 FreeRTOS V10.6.1 Startup (wires SWI->FreeRTOS_SWI_Handler & IRQ->FreeRTOS_IRQ_Handler) */
     .syntax unified
     .cpu cortex-r5

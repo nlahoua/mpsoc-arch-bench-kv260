@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Lockstep Cortex-R5F_0 256 KB Unified TCM Benchmark Firmware
  * Demonstrates contiguous 124 KB BTCM (96 KB LUT+FIR working set inside TCM!)

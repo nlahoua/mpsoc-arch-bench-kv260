@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 07: Partitioning & Roofline Break-Even Analysis
  *   Compares End-to-End Turnaround Latency (Prepare + Transfer + Compute + Sync + Readback):

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * Lean Direct-Wired 128-bit AXI4 Full Burst BRAM Slave (32 KB @ 0xB000_0000).

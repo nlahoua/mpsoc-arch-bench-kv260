@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Turnkey launcher for the synchronized 1080p HDMI + Three.js Webserver Live Cockpit UI.
 # Runs UI strictly on cpu0-1 (PF3 core-partitioned mode), leaving cpu2-3 + R5F_0 isolated for RT benchmarks.
 set -euo pipefail

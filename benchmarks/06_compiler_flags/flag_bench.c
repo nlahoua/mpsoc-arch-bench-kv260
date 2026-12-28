@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 06: Compiler Flag Matrix & Series-Safety Validation Suite
  *   Tests performance + mandatory numerical & safety proofs:

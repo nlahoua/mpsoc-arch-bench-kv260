@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 03: Deep Cache Hierarchy, Prefetcher, ACP-vs-Core L2 Contention & False Sharing
  *   - Working-set curve: 4 KB .. 32 MB (L1-Fit <32KB, L2-Fit <=1MB, DDR4-Spill >2MB)

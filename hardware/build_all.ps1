@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # One-click Host Build: Vitis HLS -> Vivado (with ILA & VIO) -> Bootgen (.bit.bin) -> R5F TCM ELF
 param(
     [string]$XilinxRoot = "F:\Xilinx\2026.2",

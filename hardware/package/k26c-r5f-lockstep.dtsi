@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /*
  * Device-Tree Overlay for Cortex-R5F Lockstep Mode (Unified 128 KB ATCM + 128 KB BTCM = 256 KB TCM)
  */

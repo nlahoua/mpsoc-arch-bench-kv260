@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Root Makefile — Kria KV260 / K26C Architecture, Latency & Datapath Benchmark Suite
 BOARD ?= kv260
 BOARD_DIR ?= ~/kv260_k26c_bench

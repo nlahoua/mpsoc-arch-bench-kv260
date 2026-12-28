@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Runs K26C Benchmark Modules 01..08 live with continuous SHM telemetry updates
 # for both 1080p HDMI (k26c_viz_hdmi) and Webserver (web/server.py).
 # Preserves data/measured/20261224_k26c by writing to data/measured/live_run by default.

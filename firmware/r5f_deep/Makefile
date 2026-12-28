@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Native Linux/KV260 build for Cortex-R5F Deep Benchmark Suite (Split R5F_0/R5F_1 + Lockstep 256 KB)
 CC   = arm-none-eabi-gcc
 SIZE = arm-none-eabi-size

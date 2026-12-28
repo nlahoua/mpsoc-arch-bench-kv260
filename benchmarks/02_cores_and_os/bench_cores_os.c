@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 02: Core Scaling (1C / 2C / 4C) & OS Architecture Comparison
  *   - Modes:

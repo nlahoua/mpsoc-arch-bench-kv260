@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 01: PS-PL Datapath Architecture Evaluation
  *   - Path A1: HPM0_FPD 32-bit AXI-Lite MMIO Read & Write

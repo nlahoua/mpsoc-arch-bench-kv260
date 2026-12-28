@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * Kria K26C Architecture Evaluation — 64-Bit Timebase, 3-Channel Programmable

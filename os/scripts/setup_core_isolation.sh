@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Configures Linux SMP vs Partitioned RT-Linux vs cpuidle ON/OFF & CPU hotplug
 set -euo pipefail
 MODE="${1:-rt}"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Statistical Multi-Run Campaign Harness (N = 100 independent runs) for Kria KV260 / K26C.
 # Runs Modules 01..07, 09, 10 in clean PF0 headless mode with INA260 + AMS logging,
 # caches M05/M06 binaries & A53 crystal clock once, updates SHM v3 live graphs per run,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Install & load k26c-arch-bench PL overlay, kv260_bench_kmod.ko, and Cortex-R5F_0 firmware
 set -euo pipefail
 

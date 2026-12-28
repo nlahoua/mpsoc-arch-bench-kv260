@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Studio-CAD Three.js Digital Twin: KV260 Carrier + K26C SOM + Official ZynqMP Silicon Floorplan
 // 100% offline-capable (uses local /vendor/three.min.js only).
 (() => {

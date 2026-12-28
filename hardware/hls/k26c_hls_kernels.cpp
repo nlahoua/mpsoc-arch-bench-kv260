@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #include "k26c_hls_kernels.h"
 
 static inline float u32_to_f32(uint32_t u) {

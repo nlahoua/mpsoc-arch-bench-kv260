@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Lock-free Shared Memory Telemetry Block (/dev/shm/kv260_bench_state)
  * Synchronizes Benchmark Runner <-> HDMI 1080p Mali-400 3D <-> Three.js Webserver.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 param(
     [string]$XilinxRoot = "F:\Xilinx\2026.2"
 )

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Lean Direct-Wired Vivado 2026.2 Build — Kria KV260 / K26C Architecture Benchmark Overlay
 # ZERO SmartConnect bloat on high-speed datapaths! Direct wire-to-wire connections for:
 #   - M_AXI_HPM1_FPD (128b Burst)   -> k26c_axi4_bram128 (32 KB @ 0xB000_0000)

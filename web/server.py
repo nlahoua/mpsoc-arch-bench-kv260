@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Zero-dependency HTTP + RFC-6455 WebSocket server for KV260/K26C Live Cockpit UI.
 
 Reads /dev/shm/kv260_bench_state (K26cTelemetryShm v3, 3376 bytes) at 20 Hz,

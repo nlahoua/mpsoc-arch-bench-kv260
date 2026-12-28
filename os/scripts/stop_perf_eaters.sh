@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Cleanly stops ALL background UI & system services (gdm3, kria-dashboard, HDMI 3D viz, Three.js webserver)
 # so definitive baseline benchmarks run uncontaminated.
 set -euo pipefail

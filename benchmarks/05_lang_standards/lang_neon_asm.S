@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* Hand-optimized AArch64 NEON Assembly (.S) — 16x16 MatVec & 1D 3-Tap Filter */
 #if defined(__aarch64__)
     .text

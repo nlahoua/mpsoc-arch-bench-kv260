@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 

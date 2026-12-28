@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* Quick silicon verifier for kv260_bench_kmod: PMU EL0, Coherency/AFI regs, WB vs NC latency */
 #define _GNU_SOURCE
 #include <fcntl.h>

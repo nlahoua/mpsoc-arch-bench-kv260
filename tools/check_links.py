@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Validate all relative Markdown links and image embeds across README.md and docs/*.md."""
 from __future__ import annotations
 

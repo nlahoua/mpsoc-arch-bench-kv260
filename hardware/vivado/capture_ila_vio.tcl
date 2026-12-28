@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Automated JTAG Capture via Vivado Hardware Manager (VIO control + System ILA CSV export)
 # Usage: vivado -mode batch -source capture_ila_vio.tcl -tclargs <ltx_file> <out_dir>
 set ltx_file [lindex $argv 0]

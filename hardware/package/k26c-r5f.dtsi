@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /*
  * Device-Tree Overlay for Cortex-R5F_0 Remoteproc (Split Mode, ATCM/BTCM)
  * Verified ZynqMP PMU power domains: PD_RPU_0=7, PD_R5_0_ATCM=15, PD_R5_0_BTCM=16

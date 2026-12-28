@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Cortex-R5F_0 Startup: PMSAv7 MPU (ATCM, BTCM, LPD PL, RPU GIC, DDR4 CMA Window),
  * VFPv3-D16 FPU, PMCCNTR cycle counter & FPU-safe IRQ vector.

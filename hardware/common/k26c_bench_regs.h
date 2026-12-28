@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Kria KV260 / K26C Architecture Evaluation Suite — Shared Register & Memory Map
  *

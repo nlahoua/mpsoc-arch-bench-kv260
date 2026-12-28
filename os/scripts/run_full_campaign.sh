@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Orchestrates the complete reproducible Kria KV260 / K26C benchmark campaign:
 #   Phase A: Clean Headless (ALL background UI/system services OFF -> PF0) -> Modules 01..07
 #   Phase B: Disturbance Load (net_gic_flood / iperf3) -> Module 04_disturbed

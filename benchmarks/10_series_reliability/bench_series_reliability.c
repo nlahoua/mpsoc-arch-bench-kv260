@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 10: Series Production Reliability, Mixed-Criticality Torture & Closed-Loop QoS
  *   10A) Mixed-Criticality All-Engines Torture ("100% Chip Saturation Proof"):

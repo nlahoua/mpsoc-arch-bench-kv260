@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #include "k26c_hls_kernels.h"
 #include <cmath>
 #include <cstdio>

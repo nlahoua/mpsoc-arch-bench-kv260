@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Vitis HLS 2026.2 Batch Synthesis & IP Export for k26c_hls_kernels
 set script_dir [file normalize [file dirname [info script]]]
 set hw_root    [file normalize "$script_dir/.."]

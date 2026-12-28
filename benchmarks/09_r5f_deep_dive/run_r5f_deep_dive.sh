@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Module 09 v3 Runner (CRASH-SAFE): Executes Cortex-R5F configuration axes on KV260
 #   [09A] Dual-Core Split (R5F_0 deep + R5F_1 HPM0_LPD/OCM contention)
 #   [09B] Authentic FreeRTOS Kernel V10.6.1 (taskYIELD, xQueue, 20 kHz ISR->Queue wakeup)

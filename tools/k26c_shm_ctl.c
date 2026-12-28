@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Lightweight CLI controller for /dev/shm/kv260_bench_state (K26cTelemetryShm v2).
  * Allows shell runner scripts to update live HDMI & Webserver UI state in < 1 ms.

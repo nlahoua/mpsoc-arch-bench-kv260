@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * Lean True Dual-Port 16 KB BRAM IPC (replaces 2x axi_bram_ctrl + blk_mem_gen).

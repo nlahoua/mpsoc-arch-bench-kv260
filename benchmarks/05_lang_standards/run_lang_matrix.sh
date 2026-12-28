@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Module 05: Compile & run C99..C23, C++11..C++23 (Zero-Cost vs Dynamic OOP), NEON Intrinsics & AArch64 ASM
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

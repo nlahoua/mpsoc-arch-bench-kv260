@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Native 1080p HDMI Live Test-Runner Cockpit for KV260 / K26C Benchmark Suite
  * Uses compositor-less DRM/KMS + GBM + Arm Mali-400 MP2 OpenGL ES 2.0.

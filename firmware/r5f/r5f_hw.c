@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #include "r5f_hw.h"
 #include "k26c_bench_regs.h"
 #include <stddef.h>

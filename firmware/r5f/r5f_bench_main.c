@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Cortex-R5F_0 Bare-Metal TCM Benchmark Firmware
  * Controlled from Cortex-A53 via Dual-Port 16 KB PL BRAM (0x8001_0000 <-> 0xA004_0000)

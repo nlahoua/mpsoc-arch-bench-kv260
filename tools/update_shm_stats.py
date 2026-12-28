@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Populate /dev/shm/kv260_bench_state v3 statistical comparison graphs from run_001..run_NNN."""
 from __future__ import annotations
 

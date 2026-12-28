@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 04: Dual-Domain IRQ Latency, Periodic Jitter & Tail-Latency Traps
  *   - PL cycle counter (200 MHz = 5 ns) vs A53 PMCCNTR_EL0 (1.333 GHz = 0.75 ns)

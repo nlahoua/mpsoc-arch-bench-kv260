@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Module 09 Host Orchestrator v2: Complete Cortex-R5F Configuration Matrix (All 6 Axes)
  *   1) Cluster mode   : Split (R5F_0 idle vs R5F_1 HPM0_LPD & OCM stress) vs Lockstep (256 KB TCM)

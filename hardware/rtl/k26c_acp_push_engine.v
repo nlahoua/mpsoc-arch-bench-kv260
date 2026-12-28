@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * Kria K26C — Peak-Performance 4-Outstanding Pipelined S_AXI_ACP_FPD Engine (128-bit)

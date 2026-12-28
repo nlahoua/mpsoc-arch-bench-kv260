@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kria KV260 / K26C Architecture Evaluation — Publication-Grade Plot & Report Generator.
 
 Reads ONLY real measured JSON/CSV files from the KV260 + Vivado/HLS/ILA reports

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Zero-dependency Gigabit Ethernet / GIC Interrupt Storm Generator (Linux).
  * Used as reproducible disturbance load alongside iperf3 in Module 04.

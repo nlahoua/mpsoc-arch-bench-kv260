@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Synchronized hardware telemetry logger for Ocean Drive KV260.
 
 Collects Linux /proc and sysfs telemetry (CPU per-core load & cpufreq, RAM/CMA,

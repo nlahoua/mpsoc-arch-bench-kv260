@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Cortex-R5F Deep Benchmark Startup & Low-Level ARMv7-R Primitives
  *   - 8-region PMSAv7 MPU (ATCM/BTCM up to 128 KB each, OCM, DDR4, LPD PL, IPI, ADMA, GIC)

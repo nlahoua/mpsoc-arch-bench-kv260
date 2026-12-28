@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Authentic FreeRTOS Kernel V10.6.1 Benchmark on Cortex-R5F_0 (ATCM/BTCM)
  * Measures 3 real RTOS scheduler distributions via 64-bin histograms:

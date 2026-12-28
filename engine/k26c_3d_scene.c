@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Studio-CAD & Official Zynq UltraScale+ MPSoC 3D Silicon Digital Twin
  * Target: AMD Kria KV260 (Arm Mali-400 MP2, OpenGL ES 2.0 / GLSL ES 1.00).

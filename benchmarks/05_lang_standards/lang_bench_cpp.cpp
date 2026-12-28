@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * C++ Standard Benchmark (compiles cleanly under C++11, C++14, C++17, C++20, C++23)
  * Two architectural modes:

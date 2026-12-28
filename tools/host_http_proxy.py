@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Temporary localhost HTTP/HTTPS proxy for SSH reverse-tunneled apt-get on KV260.
 
 Listens ONLY on 127.0.0.1:18080 and supports HTTP GET/HEAD and CONNECT tunneling

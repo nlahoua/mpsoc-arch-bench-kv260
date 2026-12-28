@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* C Standard Benchmark (compiles cleanly under C99, C11, C17, C23) */
 #define _GNU_SOURCE
 #include <pthread.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * Kria K26C — Peak-Performance 12-Outstanding Pipelined 128-bit AXI4 DMA Engine
